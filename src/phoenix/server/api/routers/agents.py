@@ -147,6 +147,7 @@ from phoenix.server.agents.loom.backend import (
     resolve_loom_backend,
     run_loom_turn,
 )
+from phoenix.server.agents.loom.mcp import resolve_loom_mcp_config
 from phoenix.server.agents.loom.translate import WeaveTranslator
 from phoenix.server.agents.model_factory import build_model
 from phoenix.server.agents.model_selection import AgentModelSelection
@@ -3357,6 +3358,7 @@ def create_agents_router(authentication_enabled: bool) -> APIRouter:
                 docs_mcp_server=request.app.state.docs_mcp_server,
                 phoenix_mcp_server=request.app.state.pxi_mcp_server,
                 github_mcp_config=github_mcp_config,
+                loom_mcp_config=resolve_loom_mcp_config(),
                 tracer_provider=tracer_provider,
                 read_only=request.app.state.read_only,
                 auth_enabled=request.app.state.authentication_enabled,

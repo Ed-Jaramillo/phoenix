@@ -106,6 +106,16 @@ Base URL of the GitHub MCP server the PXI GitHub tools connect to. Defaults to
 GitHub's hosted endpoint; point it at a self-hosted github-mcp-server instance
 for GitHub Enterprise Server or air-gapped deployments.
 """
+ENV_PHOENIX_AGENTS_LOOM_MCP_URL = "PHOENIX_AGENTS_LOOM_MCP_URL"
+"""
+URL of a loom-mcp server (Streamable HTTP) the PXI Loom tools connect to, for
+example ``http://172.18.0.1:8765/``. Unset disables the Loom tools.
+"""
+ENV_PHOENIX_AGENTS_LOOM_MCP_TOKEN = "PHOENIX_AGENTS_LOOM_MCP_TOKEN"
+"""
+Bearer token sent to the loom-mcp server named by PHOENIX_AGENTS_LOOM_MCP_URL.
+Optional when that server runs without authentication.
+"""
 ENV_PHOENIX_AGENTS_ENABLE_MCP_CODE_MODE = "PHOENIX_AGENTS_ENABLE_MCP_CODE_MODE"
 """
 Whether Phoenix MCP connection uses code-mode. Defaults to True. Under code mode,
@@ -1465,6 +1475,14 @@ DEFAULT_GITHUB_MCP_URL = "https://api.githubcopilot.com/mcp/"
 
 def get_env_phoenix_agents_github_mcp_url() -> str:
     return getenv(ENV_PHOENIX_AGENTS_GITHUB_MCP_URL) or DEFAULT_GITHUB_MCP_URL
+
+
+def get_env_phoenix_agents_loom_mcp_url() -> Optional[str]:
+    return (getenv(ENV_PHOENIX_AGENTS_LOOM_MCP_URL) or "").strip() or None
+
+
+def get_env_phoenix_agents_loom_mcp_token() -> Optional[str]:
+    return (getenv(ENV_PHOENIX_AGENTS_LOOM_MCP_TOKEN) or "").strip() or None
 
 
 class AuthSettings(NamedTuple):

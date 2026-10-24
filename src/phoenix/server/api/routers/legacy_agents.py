@@ -39,6 +39,7 @@ from phoenix.server.agents.config import AgentsEnvConfig
 from phoenix.server.agents.context import ChatContext, resolve_contexts
 from phoenix.server.agents.exceptions import AgentError
 from phoenix.server.agents.github import GitHubMCPConfig, resolve_github_mcp_config
+from phoenix.server.agents.loom.mcp import resolve_loom_mcp_config
 from phoenix.server.agents.model_factory import build_model
 from phoenix.server.agents.model_selection import AgentModelSelection
 from phoenix.server.agents.pydantic_ai import OpenInferenceAgentWrapper
@@ -238,6 +239,7 @@ def create_legacy_agents_router(authentication_enabled: bool) -> APIRouter:
             docs_mcp_server=request.app.state.docs_mcp_server,
             phoenix_mcp_server=request.app.state.pxi_mcp_server,
             github_mcp_config=github_mcp_config,
+            loom_mcp_config=resolve_loom_mcp_config(),
             principal=phoenix_user,
             enable_web_access=web_access_enabled,
             edit_permission=body.edit_permission,

@@ -11,6 +11,10 @@ from phoenix.server.agents.capabilities.github_mcp import (
     GitHubMCPCapability,
     build_github_mcp_capability,
 )
+from phoenix.server.agents.capabilities.loom_mcp import (
+    LoomMCPCapability,
+    build_loom_mcp_capability,
+)
 from phoenix.server.agents.capabilities.native_tool_retry import (
     NativeToolRetryCapability,
 )
@@ -29,6 +33,8 @@ __all__ = [
     "build_anthropic_prompt_cache_capability",
     "GitHubMCPCapability",
     "build_github_mcp_capability",
+    "LoomMCPCapability",
+    "build_loom_mcp_capability",
     "MintlifyDocsMCPCapability",
     "MintlifyDocsMCPServer",
     "NativeToolRetryCapability",

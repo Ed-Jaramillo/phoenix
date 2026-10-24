@@ -27,6 +27,7 @@ from phoenix.server.agents.capabilities import (
     UIContextsCapability,
     build_anthropic_prompt_cache_capability,
     build_github_mcp_capability,
+    build_loom_mcp_capability,
 )
 from phoenix.server.agents.capabilities.tools.external import (
     get_external_tool_capability_function,
@@ -42,6 +43,7 @@ from phoenix.server.agents.capabilities.tools.internal.bash import (
 )
 from phoenix.server.agents.capabilities.viewer_access import ViewerAccessCapability
 from phoenix.server.agents.github import GitHubMCPConfig
+from phoenix.server.agents.loom.mcp import LoomMCPConfig
 from phoenix.server.agents.prompts import AgentPrompts
 from phoenix.server.agents.pydantic_ai import (
     OpenInferenceAgentWrapper,
@@ -76,6 +78,7 @@ def build_agent(
     docs_mcp_server: MCPToolset[AgentDependencies] | None = None,
     phoenix_mcp_server: "FastMCP | None" = None,
     github_mcp_config: GitHubMCPConfig | None = None,
+    loom_mcp_config: LoomMCPConfig | None = None,
     principal: "PhoenixUser | None" = None,
     enable_web_access: bool = False,
     tracer_provider: TracerProvider | None = None,
@@ -164,6 +167,18 @@ def build_agent(
                 require_write_approval=require_mutation_approval,
             )
         )
+    if loom_mcp_config is not None:
+        # Loom runs execute agents with their own tools, so they follow the
+        # same rule as GitHub writes: approval-gated, and filtered out of a
+        # headless run nobody can approve.
+        capabilities.append(
+            build_loom_mcp_capability(
+                loom_mcp_config,
+                instructions=resolved_prompts.loom_tools,
+                allow_runs=writes_permitted,
+                require_run_approval=require_mutation_approval,
+            )
+        )
     if enable_web_access:
         if (web_search := build_web_search_capability(model)) is not None:
             capabilities.append(web_search)
@@ -181,6 +196,7 @@ def build_agent(
             docs_mcp_server=docs_mcp_server,
             phoenix_mcp_server=phoenix_mcp_server,
             github_mcp_config=github_mcp_config,
+            loom_mcp_config=loom_mcp_config,
             tracer_provider=tracer_provider,
             read_only=read_only,
             auth_enabled=auth_enabled,
